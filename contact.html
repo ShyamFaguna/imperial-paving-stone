@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us | Imperial Paving Stone</title>
+<meta name="description" content="Contact Imperial Paving Stone, Phoolpur Banmore, Morena (M.P.) 476444 for quotes and samples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header id="site-header" data-solid="true"></header>
+<main>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Home</a> / Contact Us</p>
+    <h1 style="font-size:clamp(2.4rem,5vw,4.2rem)">Contact us</h1>
+    <p class="lead">Tell us what you are building. We will reply with a quote and samples.</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Imperial Paving Stone</h2>
+        <div class="info-list" id="info-list"></div>
+      </div>
+      <form class="form" id="contact-form" novalidate>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-product">Product</label>
+          <select id="f-product" name="product"><option value="">General enquiry</option></select></div>
+        <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Quantity, size, finish, delivery location" required></textarea></div>
+        <div class="field full"><button class="btn btn-primary" type="submit" style="justify-self:start">Send enquiry</button></div>
+        <p class="form-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="map"><iframe title="Map of Phoolpur Banmore, Morena" loading="lazy" src="https://www.google.com/maps?q=Phoolpur+Banmore+Morena+476444&output=embed"></iframe></div>
+  </div>
+</section>
+<script>
+  // filled from shared data once main.js has loaded
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("info-list").innerHTML = `
+      <div class="info-item">${ICON.pin}<div><b>Address</b><span>${COMPANY.address}</span></div></div>
+      <div class="info-item">${ICON.phone}<div><b>Phone</b>${COMPANY.phones.map(p => `<a href="tel:${p.replace(/\s/g, "")}">${p}</a>`).join("<br>")}</div></div>
+      <div class="info-item">${ICON.mail}<div><b>Email</b><a href="mailto:${COMPANY.email}">${COMPANY.email}</a></div></div>
+      <div class="info-item">${ICON.clock}<div><b>Hours</b><span>${COMPANY.hours}</span></div></div>`;
+    const sel = document.getElementById("f-product");
+    CATEGORIES.forEach(c => { const g = document.createElement("optgroup"); g.label = c.name; PRODUCTS.filter(p => p.cat === c.slug).forEach(p => g.appendChild(new Option(p.name, p.name))); sel.appendChild(g); });
+  });
+</script>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
